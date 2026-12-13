@@ -1,0 +1,1673 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --green: #438f35;
+  --green-dark: #245b27;
+  --green-soft: #eaf4e2;
+  --cream: #f7faef;
+  --text: #294f29;
+  --muted: #788875;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 95px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Kanit', sans-serif;
+  color: var(--text);
+  background: #fff;
+}
+
+button, a {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* เมนูด้านบน */
+.site-header {
+  min-height: 82px;
+  padding: 10px 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 14px #244d2412;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--green-dark);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.brand-icon {
+  font-size: 31px;
+}
+
+.brand small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.main-nav a {
+  transition: color .2s;
+}
+
+.main-nav a:hover {
+  color: var(--green);
+}
+
+.cart-button {
+  border: 0;
+  border-radius: 24px;
+  padding: 9px 13px;
+  color: var(--green-dark);
+  background: var(--green-soft);
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.cart-button span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 23px;
+  height: 23px;
+  margin-left: 4px;
+  border-radius: 50%;
+  color: #fff;
+  background: #e85b5b;
+  font-size: 13px;
+}
+
+/* แบนเนอร์ */
+.hero {
+  width: 100%;
+  overflow: hidden;
+  background: #dff3d9;
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+  height: clamp(230px, 27vw, 470px);
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ส่วนเนื้อหาทั่วไป */
+.section {
+  padding: 58px 5%;
+}
+
+.categories {
+  background: var(--cream);
+}
+
+.section-heading {
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: #7da65f;
+  font-size: 14px;
+}
+
+.section-heading h2,
+.product-heading h2,
+.about h2 {
+  margin: 4px 0;
+  color: var(--green-dark);
+  font-size: 29px;
+}
+
+.section-subtitle {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+/* หมวดหมู่ผลไม้ */
+
+.season-list {
+  width: 100%;
+  max-width: 1200px;
+  margin: 22px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  background: #E5EFD9;
+  padding: 30px;
+  border-radius: 20px;
+}
+
+
+
+.season-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 280px;
+  padding: 28px 20px;
+  border: 2px solid #000;
+  border-radius: 20px;
+  color: var(--text);
+  background: #fff;
+  box-shadow: 0 5px 18px #294f2910;
+  transition: all 0.3s ease;
+  text-align: center;
+  cursor: pointer;
+}
+
+.season-card:hover,
+.season-card.active {
+  border-color: #8cbd78;
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(65, 110, 55, 0.18);
+}
+
+.season-icon {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  background: #e8f2df;
+  font-size: 38px;
+}
+
+.season-card small {
+  color: var(--muted);
+}
+
+/* สินค้า */
+.product-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.product-heading h2 {
+  margin: 2px 0;
+}
+
+.outline-button {
+  padding: 9px 17px;
+  border: 1px solid var(--green);
+  border-radius: 22px;
+  color: var(--green);
+  background: #fff;
+}
+
+.outline-button:hover {
+  color: #fff;
+  background: var(--green);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.product-card {
+  position: relative;
+  padding: 16px 16px 19px;
+  border: 1px solid #e8eee3;
+  border-radius: 20px;
+  text-align: center;
+  background: #fff;
+  box-shadow: 0 5px 18px #294f2910;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 22px #294f291b;
+}
+
+.product-picture {
+  display: grid;
+  place-items: center;
+  height: 155px;
+  border-radius: 15px;
+  background: #f3f8e9;
+  font-size: 76px;
+}
+
+.product-picture.mangosteen {
+  background: #f2eafa;
+}
+
+.product-picture.rambutan {
+  background: #fff0ea;
+}
+
+.product-picture.pineapple {
+  background: #fff8df;
+}
+
+.product-picture.longan {
+  background: #f8f1e1;
+}
+
+.product-picture.orange {
+  background: #fff0df;
+}
+
+.season-tag {
+  position: absolute;
+  top: 26px;
+  right: 26px;
+  padding: 3px 11px;
+  border-radius: 15px;
+  background: #fff0b8;
+  color: #765b16;
+  font-size: 12px;
+}
+
+.product-card h3 {
+  margin: 13px 0 1px;
+  color: var(--green-dark);
+}
+
+.product-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.price {
+  display: block;
+  margin: 8px 0 10px;
+  color: var(--green);
+  font-size: 24px;
+}
+
+.price small {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.add-button,
+.checkout-button {
+  border: 0;
+  border-radius: 24px;
+  padding: 10px 17px;
+  color: #fff;
+  background: var(--green);
+  transition: background .2s;
+}
+
+.add-button:hover,
+.checkout-button:hover {
+  background: var(--green-dark);
+}
+
+.empty-filter {
+  text-align: center;
+  color: var(--muted);
+}
+
+/* จุดเด่นของร้าน */
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 0 5% 48px;
+  padding: 26px 12px;
+  border-radius: 20px;
+  background: var(--green-soft);
+  text-align: center;
+}
+
+.benefits div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-right: 1px solid #cbdcbd;
+}
+
+.benefits div:last-child {
+  border: 0;
+}
+
+.benefits span {
+  font-size: 30px;
+}
+
+.benefits small {
+  color: var(--muted);
+}
+
+/* วิธีสั่งซื้อ */
+.how-to {
+  background: #fbfdf8;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1080px;
+  margin: 28px auto 0;
+}
+
+.steps article {
+  padding: 23px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 5px 18px #294f2910;
+}
+
+.steps article > span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: var(--green);
+  background: var(--green-soft);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.steps h3 {
+  margin: 12px 0 4px;
+  color: var(--green-dark);
+}
+
+.steps p,
+.about > p:last-child {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* เกี่ยวกับเรา */
+.about {
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+}
+
+.about-mark {
+  font-size: 42px;
+}
+
+.about > p:last-child {
+  margin: 12px auto 0;
+  max-width: 720px;
+}
+
+/* ส่วนท้ายเว็บไซต์ */
+footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  padding: 36px 5% 18px;
+  color: #fff;
+  background: var(--green-dark);
+}
+
+footer h2,
+footer h3 {
+  margin: 0 0 8px;
+  color: #fff;
+}
+
+footer p {
+  margin: 4px 0;
+  color: #e1efdc;
+}
+
+.copyright {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid #ffffff40;
+  text-align: center;
+}
+
+/* ตะกร้าสินค้า */
+.page-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 19;
+  background: #0007;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+}
+
+.page-shade.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cart-panel {
+  position: fixed;
+  top: 0;
+  right: -430px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  width: min(400px, 92vw);
+  height: 100vh;
+  padding: 20px;
+  background: #fff;
+  box-shadow: -4px 0 20px #0002;
+  transition: right .25s;
+}
+
+.cart-panel.open {
+  right: 0;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-header h2 {
+  color: var(--green-dark);
+}
+
+.cart-header button {
+  border: 0;
+  background: none;
+  font-size: 22px;
+}
+
+.cart-items {
+  flex: 1;
+  overflow: auto;
+}
+
+.empty-cart {
+  margin-top: 40px;
+  color: #888;
+  text-align: center;
+}
+
+.cart-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-line small {
+  display: block;
+  color: #777;
+}
+
+.remove-button {
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 10px;
+  color: #a33;
+  background: #fee;
+}
+
+.cart-footer {
+  border-top: 1px solid #eee;
+}
+
+.cart-footer p {
+  display: flex;
+  justify-content: space-between;
+}
+
+.checkout-button {
+  width: 100%;
+  padding: 13px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* แท็บเล็ต */
+@media (max-width: 900px) {
+  .site-header {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    gap: 12px 18px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero img {
+    height: clamp(210px, 38vw, 360px);
+  }
+}
+
+/* โทรศัพท์ */
+@media (max-width: 600px) {
+  .site-header {
+    gap: 10px;
+    padding: 10px 4%;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+
+  .main-nav {
+    font-size: 13px;
+    gap: 8px 13px;
+  }
+
+  .hero img {
+    height: 210px;
+  }
+
+  .section {
+    padding: 42px 5%;
+  }
+
+  .section-heading h2,
+  .product-heading h2,
+  .about h2 {
+    font-size: 23px;
+  }
+
+  .season-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .season-card {
+    padding: 16px 8px;
+  }
+
+  .season-icon {
+    width: 62px;
+    height: 62px;
+    font-size: 31px;
+  }
+
+  .product-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .product-grid,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .benefits {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 8px;
+  }
+
+  .benefits div:nth-child(2) {
+    border: 0;
+  }
+
+  footer {
+    grid-template-columns: 1fr;
+  }
+
+  .copyright {
+    grid-column: auto;
+  }
+}
+/* ===== ระบบแบนเนอร์ภาพเลื่อน ===== */
+
+.hero-banner {
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    position: relative;
+}
+
+.slider {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slide {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.slide.active {
+    opacity: 1;
+    z-index: 1;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ปุ่มเลื่อนภาพ */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    border: none;
+    background: rgba(0, 0, 0, 0.35);
+    color: white;
+    font-size: 24px;
+    padding: 12px 17px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.slider-btn:hover {
+    background: #398b35;
+}
+
+.prev {
+    left: 20px;
+}
+
+.next {
+    right: 20px;
+}
+
+/* จุดบอกตำแหน่งภาพ */
+.slider-dots {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 3;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+    opacity: 0.6;
+}
+
+.dot.active {
+    opacity: 1;
+    background: #398b35;
+}
+
+/* ปรับสำหรับโทรศัพท์ */
+@media (max-width: 768px) {
+    .hero-banner {
+        height: 220px;
+    }
+}
+
+
+/* กรอบหัวข้อเลือกฤดูกาล */
+.season-heading {
+    max-width: 850px;
+    margin: 25px auto 30px;
+    padding: 25px 30px;
+    background: #F2F7E9;
+    border: 2px solid #D5E4C8;
+    border-radius: 22px;
+    box-shadow: 0 6px 18px rgba(65, 100, 50, 0.08);
+}
+
+.season-heading h2 {
+    color: #285C35;
+    margin-bottom: 12px;
+}
+
+.season-heading p {
+    color: #71836A;
+}
+
+
+
+/* พื้นหลังเต็มพื้นที่ส่วนเลือกฤดูกาล */
+.season-section {
+    width: 100%;
+    background: #F2F7E9;
+    padding: 45px 20px 60px;
+    margin-top: 0;
+}
+
+/* จัดตำแหน่งกรอบการ์ด */
+.season-section .season-list {
+    max-width: 1200px;
+    margin: 30px auto 0;
+}
+
+
+/* เพิ่มลวดลายตกแต่งด้านข้าง */
+.season-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.season-section::before {
+    content: "🍃 🍊";
+    position: absolute;
+    left: 3%;
+    top: 48%;
+    font-size: 38px;
+    opacity: 0.65;
+    transform: rotate(-12deg);
+}
+
+.season-section::after {
+    content: "🍇 🍉";
+    position: absolute;
+    right: 3%;
+    top: 48%;
+    font-size: 38px;
+    opacity: 0.65;
+    transform: rotate(12deg);
+}
+
+/* ซ่อนลวดลายบนหน้าจอขนาดเล็ก */
+@media (max-width: 768px) {
+    .season-section::before,
+    .season-section::after {
+        display: none;
+    }
+}
+
+
+/* เอฟเฟกต์การ์ดฤดูกาล */
+.season-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.season-card:hover {
+    transform: translateY(-10px);
+    border-color: #6DAB65;
+    box-shadow: 0 12px 25px rgba(65, 110, 55, 0.18);
+    background: #FBFFF7;
+}
+
+/* เอฟเฟกต์ไอคอนประจำฤดูกาล */
+.season-icon {
+    transition: transform 0.3s ease;
+}
+
+.season-card:hover .season-icon {
+    transform: scale(1.15) rotate(8deg);
+}
+
+/* เอฟเฟกต์ปุ่มดูเพิ่มเติม */
+.season-card:hover .outline-button {
+    background: #E5EFD9;
+    border-color: #6DAB65;
+}
+
+
+/* จัดเรียงรูปผลไม้ */
+.season-fruits {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 15px 0;
+    padding: 10px 18px;
+    background: #F2F7E9;
+    border-radius: 30px;
+}
+
+/* เพิ่มขนาดรูปผลไม้ */
+.season-fruits span {
+    font-size: 27px;
+    display: inline-block;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+/* เอฟเฟกต์เมื่อชี้รูปผลไม้ */
+.season-fruits span:hover {
+    transform: translateY(-7px) scale(1.2);
+}
+
+/* ปรับขนาดบนโทรศัพท์ */
+@media (max-width: 600px) {
+    .season-fruits {
+        gap: 10px;
+    }
+
+    .season-fruits span {
+        font-size: 23px;
+    }
+}
+
+
+/* ตกแต่งปุ่มดูเพิ่มเติม */
+.outline-button {
+    display: inline-block;
+    padding: 10px 28px;
+    margin-top: 12px;
+    background: #E5EFD9;
+    color: #315F38;
+    border: 1.5px solid #A9C99A;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+/* เอฟเฟกต์เมื่อชี้ปุ่ม */
+.season-card:hover .outline-button {
+    background: #6DAB65;
+    color: #FFFFFF;
+    border-color: #6DAB65;
+    transform: scale(1.05);
+}
+
+
+/* ปรับปุ่มตอนเอาเมาส์ชี้ */
+.season-card:hover .outline-button {
+    background: #6DAB65;
+    color: #FFFFFF;
+    border: 1.5px solid #6DAB65;
+    font-weight: 600;
+    opacity: 1;
+}
+
+
+
+/* =========================
+   RESPONSIVE สำหรับโทรศัพท์
+========================= */
+
+@media (max-width: 768px) {
+
+    /* ส่วนหัวเว็บไซต์ */
+    .site-header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px;
+    }
+
+    /* เมนูนำทาง */
+    .main-nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .main-nav a {
+        font-size: 13px;
+        padding: 5px;
+    }
+
+    /* ปุ่มตะกร้า */
+    .cart-button {
+        margin: 5px auto;
+    }
+
+    /* แบนเนอร์ */
+    .hero-banner {
+        height: 180px;
+    }
+
+    .slider,
+    .slide {
+        height: 100%;
+    }
+
+    .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* ส่วนเลือกฤดูกาล */
+    .season-section {
+        padding: 25px 15px 40px;
+    }
+
+    .season-heading {
+        padding: 20px 15px;
+        margin: 10px auto 20px;
+    }
+
+    .season-heading h2 {
+        font-size: 20px;
+    }
+
+    /* การ์ดฤดูกาล */
+    .season-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        padding: 15px;
+    }
+
+    .season-list .season-card {
+        min-height: 240px;
+        padding: 18px 8px;
+    }
+
+    .season-card h3 {
+        font-size: 19px;
+    }
+
+    .season-fruits {
+        flex-wrap: wrap;
+        gap: 7px;
+        padding: 8px;
+    }
+
+    .season-fruits span {
+        font-size: 22px;
+    }
+
+    .outline-button {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+}
+
+/* โทรศัพท์จอเล็ก */
+@media (max-width: 480px) {
+
+    .season-list {
+        grid-template-columns: 1fr;
+    }
+
+    .season-list .season-card {
+        min-height: 220px;
+    }
+
+    .hero-banner {
+        height: 150px;
+    }
+
+    .season-heading h2 {
+        font-size: 18px;
+    }
+}
+
+
+
+
+/* =================================
+   MOBILE RESPONSIVE - ร้านเจ๊กล้วย
+================================= */
+
+@media (max-width: 600px) {
+
+    /* ป้องกันเนื้อหาล้นหน้าจอ */
+    html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    /* ส่วนหัวเว็บไซต์ */
+    .site-header {
+        width: 100%;
+        padding: 12px 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .brand {
+        font-size: 20px;
+        text-align: center;
+    }
+
+    /* เมนู */
+    .main-nav {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 8px 12px;
+    }
+
+    .main-nav a {
+        font-size: 13px;
+        padding: 5px 3px;
+        white-space: normal;
+        text-align: center;
+    }
+
+    /* รูปภาพทั่วไป */
+    img {
+        max-width: 100%;
+    }
+
+    /* แบนเนอร์ คงความสูงที่เหมาะกับมือถือ */
+    .hero-banner {
+        width: 100%;
+        height: 220px;
+    }
+
+    .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* หัวข้อแต่ละส่วน */
+    .section {
+        width: 100%;
+        padding: 30px 15px;
+    }
+
+    .section-heading h2,
+    .product-heading h2,
+    .about h2 {
+        font-size: 21px;
+        line-height: 1.5;
+        text-align: center;
+    }
+
+    .section p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    /* ส่วนเลือกฤดูกาล */
+    .season-section {
+        padding: 25px 12px 35px;
+    }
+
+    .season-heading {
+        width: 100%;
+        padding: 18px 12px;
+        margin: 10px auto 20px;
+    }
+
+    .season-heading h2 {
+        font-size: 20px;
+        line-height: 1.5;
+    }
+
+    .season-heading p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .season-list {
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 10px;
+    }
+
+    .season-card {
+        width: 100%;
+        min-width: 0;
+        min-height: 210px;
+        padding: 15px 8px;
+        gap: 7px;
+    }
+
+    .season-card h3 {
+        font-size: 17px;
+    }
+
+    .season-card small {
+        font-size: 12px;
+        text-align: center;
+    }
+
+    .season-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 27px;
+    }
+
+    .season-fruits {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 7px;
+        padding: 8px;
+        margin: 8px 0;
+    }
+
+    .season-fruits span {
+        font-size: 21px;
+    }
+
+    .outline-button {
+        font-size: 12px;
+        padding: 8px 13px;
+    }
+
+    /* สินค้า */
+   .product-grid {
+    width: 100%;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+    .product-card {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .product-card img {
+        width: 100%;
+        height: 130px;
+        object-fit: cover;
+    }
+
+    .product-card h3 {
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    .product-card p {
+        font-size: 13px;
+    }
+
+    /* ขั้นตอนการสั่งซื้อ */
+    .steps {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    /* จุดเด่นของร้าน */
+    .benefits {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px 8px;
+    }
+
+    /* ส่วนท้ายเว็บไซต์ */
+    footer {
+        width: 100%;
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 25px 15px;
+    }
+
+    .copyright {
+        grid-column: auto;
+        text-align: center;
+    }
+
+    /* ปุ่มตะกร้า */
+    .cart-button {
+        max-width: 100%;
+    }
+}
+
+/* โทรศัพท์หน้าจอเล็กมาก */
+@media (max-width: 380px) {
+
+    .main-nav {
+        gap: 6px 9px;
+    }
+
+    .main-nav a {
+        font-size: 12px;
+    }
+
+    .season-list {
+        grid-template-columns: 1fr;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .season-card {
+        min-height: 200px;
+    }
+
+    .hero-banner {
+        height: 180px;
+    }
+}
+
+
+/* ปุ่มสามขีด: ซ่อนบนคอมพิวเตอร์ */
+.menu-toggle {
+    display: none;
+}
+
+/* แสดงเมนูสามขีดเฉพาะโทรศัพท์ */
+@media (max-width: 768px) {
+
+    .site-header {
+        position: relative;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .menu-toggle {
+        display: block;
+        border: none;
+        background: #398b43;
+        color: white;
+        font-size: 25px;
+        width: 45px;
+        height: 42px;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    .main-nav {
+        display: none;
+        order: 5;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: #F2F7E9;
+        border-radius: 12px;
+        padding: 8px;
+    }
+
+    .main-nav.show {
+        display: flex;
+    }
+
+    .main-nav a {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        text-align: center;
+        border-bottom: 1px solid #D5E4C8;
+        font-size: 15px;
+    }
+
+    .main-nav a:last-child {
+        border-bottom: none;
+    }
+
+    .auth-actions {
+        order: 6;
+    }
+
+    .cart-button {
+        order: 4;
+    }
+}
+
+
+/* กรอบเมนูด้านบน */
+.main-nav a {
+    display: inline-block;
+    padding: 10px 16px;
+    border: 1px solid #398B43;
+    border-radius: 8px;
+    color: #398B43;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+/* เปลี่ยนสีเมื่อเลื่อนเมาส์ไปชี้ */
+.main-nav a:hover {
+    background-color: #398B43;
+    color: white;
+    border-color: #398B43;
+}
+
+.account-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin-left: 8px;
+    border: 1px solid #398B43;
+    border-radius: 50%;
+    color: #398B43;
+    font-size: 22px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.account-button:hover {
+    background-color: #398B43;
+    color: white;
+}
+
+
+/* จัดตะกร้ากับบัญชีให้อยู่ใกล้กัน */
+.cart-button {
+    margin-right: 0 !important;
+}
+
+.account-button {
+    margin-left: 5px !important;
+    width: 42px;
+    height: 42px;
+}
+
+/* จัดกลุ่มไอคอนด้านขวา */
+.cart-button,
+.account-button {
+    flex-shrink: 0;
+}
+
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    margin-left: 0;
+}
+
+.header-icons .cart-button,
+.header-icons .account-button {
+    margin: 0 !important;
+}
+
+
+/* ปุ่มเข้าสู่ระบบและสมัครสมาชิก */
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.auth-button {
+    text-decoration: none;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.login-button {
+    color: #398b43;
+    border: 1px solid #398b43;
+    background: white;
+}
+
+.register-button {
+    color: white;
+    background: #398b43;
+    border: 1px solid #398b43;
+}
+
+.auth-button:hover {
+    opacity: 0.8;
+}
+
+
+/* ปรับหน้าจอโทรศัพท์ Android */
+@media (max-width: 768px) {
+
+    /* จัดสินค้า 2 คอลัมน์ */
+    .product-grid {
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .product-card {
+        width: 100%;
+        min-width: 0;
+        padding: 12px;
+    }
+
+    .product-card img {
+        width: 100%;
+        height: 130px;
+        object-fit: cover;
+    }
+
+    .product-card h3 {
+        font-size: 14px;
+    }
+
+    .product-card p {
+        font-size: 12px;
+    }
+
+    /* ปรับแบนเนอร์ */
+    .hero-banner {
+        height: 195px;
+        overflow: hidden;
+    }
+
+    .slider,
+    .slide {
+        width: 100%;
+        height: 100%;
+    }
+
+    .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+}
+
+
+/* เมนูโทรศัพท์แบบเปิดทับแบนเนอร์ */
+@media (max-width: 768px) {
+
+    .site-header {
+        position: relative;
+        z-index: 1000;
+    }
+
+    .main-nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        z-index: 1001;
+        background: #F5F8EC;
+        box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .hero-banner {
+        position: relative;
+        z-index: 1;
+    }
+}
+
+
+/* ลดขนาดปุ่มเลื่อนแบนเนอร์บนโทรศัพท์ */
+@media (max-width: 768px) {
+
+    .slider-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+        padding: 0;
+        border-radius: 50%;
+    }
+
+    .slider-btn.prev {
+        left: 10px;
+    }
+
+    .slider-btn.next {
+        right: 10px;
+    }
+}
+
+
+
+/* จัดช่องผลไม้ตามฤดูกาล */
+.season-fruit-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 1250px;
+    padding: 15px;
+    margin: 35px auto;
+}
+
+/* การ์ดผลไม้ */
+.season-fruit-list .product-card {
+    width: 100%;
+    min-width: 0;
+    padding: 22px;
+    text-align: center;
+    border: 1px solid #E7EBDD;
+    border-radius: 22px;
+    background: #FFFFFF;
+    box-shadow: 0 5px 18px rgba(65, 95, 48, 0.08);
+    transition: all 0.25s ease;
+}
+
+/* เอฟเฟกต์เมื่อชี้การ์ด */
+.season-fruit-list .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(65, 95, 48, 0.15);
+}
+
+/* พื้นที่รูปผลไม้ */
+.season-fruit-list .product-picture {
+    width: 100%;
+    height: 155px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 78px;
+    background: #F3F7E9;
+    border-radius: 17px;
+    margin-bottom: 15px;
+}
+
+/* ชื่อผลไม้ */
+.season-fruit-list .product-card h3 {
+    color: #315D35;
+    font-size: 19px;
+    margin: 10px 0;
+}
+
+/* คำอธิบาย */
+.season-fruit-list .product-card p {
+    color: #899184;
+    font-size: 14px;
+    margin: 5px 0 15px;
+}
+
+/* ช่องแสดงสายพันธุ์ */
+.season-fruit-list .season-fruits {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    background: #F5F8ED;
+    border-radius: 20px;
+}
+
+.season-fruit-list .season-fruits span {
+    background: #E8F0DD;
+    color: #426B43;
+    border-radius: 20px;
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+/* ปุ่มดูเพิ่มเติม */
+.season-fruit-list .outline-button {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+}
+
+/* โทรศัพท์แสดง 2 ช่อง */
+@media (max-width: 768px) {
+    .season-fruit-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        padding: 8px;
+    }
+
+    .season-fruit-list .product-card {
+        padding: 12px;
+        border-radius: 17px;
+    }
+
+    .season-fruit-list .product-picture {
+        height: 110px;
+        font-size: 55px;
+    }
+
+    .season-fruit-list .product-card h3 {
+        font-size: 16px;
+    }
+
+    .season-fruit-list .season-fruits span {
+        font-size: 12px;
+        padding: 7px 9px;
+    }
+}

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ผลไม้ตามฤดูกาล | ร้านเจ๊กล้วย</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+ 
+<!-- เมนูด้านบน -->
+
+<header class="site-header">
+
+    <a class="brand" href="index.html">
+        <span class="brand-icon">🍈</span>
+        <span>
+            ผลไม้ตามฤดูกาล
+            <small>สดจากสวน ส่งถึงบ้าน ♥</small>
+        </span>
+    </a>
+
+    <!-- ปุ่มสามขีด แสดงเฉพาะโทรศัพท์ -->
+    <button class="menu-toggle" id="menuToggle" aria-label="เปิดเมนู" aria-expanded="false">
+        ☰
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+        <a href="index.html">หน้าแรก</a>
+        <a href="products.html">สินค้า</a>
+        <a href="#howto">วิธีการสั่งซื้อ</a>
+        <a href="#howto">การสั่งซื้อและชำระเงิน</a>
+        <a href="#about">เกี่ยวกับเรา</a>
+    </nav>
+
+   <div class="header-icons">
+
+    <a href="login.html" id="loginButton" class="auth-button login-button">เข้าสู่ระบบ</a>
+
+<a href="register.html" id="registerButton" class="auth-button register-button">สมัครสมาชิก</a>
+
+    <button class="cart-button" id="openCart">
+        🛒 <span id="cartCount">0</span>
+    </button>
+
+</div>
+</header>
+
+
+
+  <main>
+
+    <!-- แบนเนอร์ภาพล่าสุด -->
+  <!-- ภาพแบนเนอร์แบบเลื่อน -->
+<section class="hero-banner" id="home">
+
+    <div class="slider">
+
+        <!-- ภาพที่ 1 -->
+        <div class="slide active">
+            <img src="Banners.png" alt="ผลไม้ตามฤดูกาล">
+        </div>
+
+        <!-- ภาพที่ 2 -->
+        <div class="slide">
+            <img src="Banners2.png" alt="ผลไม้สดส่งตรงถึงบ้าน">
+        </div>
+
+        <!-- ปุ่มเลื่อนซ้าย -->
+        <button class="slider-btn prev" onclick="changeSlide(-1)">❮</button>
+
+        <!-- ปุ่มเลื่อนขวา -->
+        <button class="slider-btn next" onclick="changeSlide(1)">❯</button>
+
+        <!-- จุดแสดงภาพ -->
+        <div class="slider-dots">
+            <span class="dot active" onclick="currentSlide(0)"></span>
+            <span class="dot" onclick="currentSlide(1)"></span>
+        </div>
+
+    </div>
+
+</section>
+    <!-- สินค้าแนะนำ -->
+    <section class="section products" id="products">
+      <div class="product-heading">
+        <div>
+          <p class="eyebrow">คัดสรรผลไม้สดใหม่</p>
+          <h2>🥭 สินค้าแนะนำในฤดูกาลนี้</h2>
+          <p class="section-subtitle">
+            ผลไม้สดใหม่ คัดคุณภาพจากสวน
+          </p>
+        </div>
+
+        <button class="outline-button" id="showAll">
+          ดูสินค้าทั้งหมด →
+        </button>
+      </div>
+
+      <div class="product-grid" id="productList">
+
+        <article class="product-card" data-season="summer">
+          <div class="product-picture mango">🥭</div>
+          <span class="season-tag">ฤดูร้อน</span>
+          <h3>มะม่วงน้ำดอกไม้</h3>
+          <p>หวานหอม เนื้อแน่น</p>
+          <strong class="price">59 <small>บาท/กก.</small></strong>
+          <button class="add-button"
+            data-name="มะม่วงน้ำดอกไม้"
+            data-price="59">
+            🛒 หยิบใส่ตะกร้า
+          </button>
+        </article>
+
+        <article class="product-card" data-season="rainy">
+          <div class="product-picture mangosteen">🟣</div>
+          <span class="season-tag">ฤดูฝน</span>
+          <h3>มังคุด</h3>
+          <p>เนื้อขาว รสหวานอมเปรี้ยว</p>
+          <strong class="price">69 <small>บาท/กก.</small></strong>
+          <button class="add-button"
+            data-name="มังคุด"
+            data-price="69">
+            🛒 หยิบใส่ตะกร้า
+          </button>
+        </article>
+
+        <article class="product-card" data-season="rainy">
+          <div class="product-picture rambutan">🔴</div>
+          <span class="season-tag">ฤดูฝน</span>
+          <h3>เงาะโรงเรียน</h3>
+          <p>กรอบ หวาน ฉ่ำน้ำ</p>
+          <strong class="price">49 <small>บาท/กก.</small></strong>
+          <button class="add-button"
+            data-name="เงาะโรงเรียน"
+            data-price="49">
+            🛒 หยิบใส่ตะกร้า
+          </button>
+        </article>
+
+        <article class="product-card" data-season="summer">
+          <div class="product-picture pineapple">🍍</div>
+          <span class="season-tag">ฤดูร้อน</span>
+          <h3>สับปะรดภูแล</h3>
+          <p>หวานฉ่ำ กลิ่นหอม</p>
+          <strong class="price">39 <small>บาท/ลูก</small></strong>
+          <button class="add-button"
+            data-name="สับปะรดภูแล"
+            data-price="39">
+            🛒 หยิบใส่ตะกร้า
+          </button>
+        </article>
+
+        <article class="product-card" data-season="summer">
+          <div class="product-picture longan">🟤</div>
+          <span class="season-tag">ฤดูร้อน</span>
+          <h3>ลำไยสด</h3>
+          <p>เนื้อใส หวานธรรมชาติ</p>
+          <strong class="price">45 <small>บาท/กก.</small></strong>
+          <button class="add-button"
+            data-name="ลำไยสด"
+            data-price="45">
+            🛒 หยิบใส่ตะกร้า
+          </button>
+        </article>
+
+        <article class="product-card" data-season="winter">
+          <div class="product-picture orange">🍊</div>
+          <span class="season-tag">ฤดูหนาว</span>
+          <h3>ส้มสด</h3>
+          <p>สดชื่น เปรี้ยวหวาน</p>
+          <strong class="price">55 <small>บาท/กก.</small></strong>
+          <button class="add-button"
+            data-name="ส้มสด"
+            data-price="55">
+            🛒 หยิบใส่ตะกร้า
+          </button>
+        </article>
+
+      </div>
+
+      <p class="empty-filter" id="emptyMessage" hidden>
+        ยังไม่มีสินค้าในฤดูกาลนี้
+      </p>
+    </section>
+
+    <!-- จุดเด่นของร้าน -->
+    <section class="benefits">
+      <div>
+        <span>🌱</span>
+        <strong>ผลไม้สดใหม่</strong>
+        <small>คัดคุณภาพทุกวัน</small>
+      </div>
+
+      <div>
+        <span>🚚</span>
+        <strong>บริการจัดส่ง</strong>
+        <small>สอบถามพื้นที่ให้บริการ</small>
+      </div>
+
+      <div>
+        <span>🛡️</span>
+        <strong>ใส่ใจทุกคำสั่งซื้อ</strong>
+        <small>ตรวจสอบสินค้าก่อนส่ง</small>
+      </div>
+
+      <div>
+        <span>♡</span>
+        <strong>บริการด้วยใจ</strong>
+        <small>ยินดีให้คำแนะนำ</small>
+      </div>
+    </section>
+
+    <!-- วิธีสั่งซื้อ -->
+    <section class="section how-to" id="howto">
+      <div class="section-heading">
+        <p class="eyebrow">สั่งซื้อง่าย ๆ ไม่กี่ขั้นตอน</p>
+        <h2>🛍️ วิธีสั่งซื้อสินค้า</h2>
+      </div>
+
+      <div class="steps">
+        <article>
+          <span>1</span>
+          <h3>เลือกผลไม้</h3>
+          <p>เลือกสินค้าที่ต้องการ แล้วกดหยิบใส่ตะกร้า</p>
+        </article>
+
+        <article>
+          <span>2</span>
+          <h3>ตรวจสอบรายการ</h3>
+          <p>เปิดตะกร้าเพื่อตรวจสอบจำนวนและยอดรวม</p>
+        </article>
+
+        <article>
+          <span>3</span>
+          <h3>ติดต่อร้านเพื่อยืนยัน</h3>
+          <p>แจ้งชื่อ ที่อยู่ และสอบถามบริการจัดส่งผ่าน LINE MAN ตามพื้นที่ให้บริการ</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- เกี่ยวกับเรา -->
+    <section class="section about" id="about">
+      <div class="about-mark">🍈</div>
+      <p class="eyebrow">จากร้านเจ๊กล้วยสู่มือคุณ</p>
+      <h2>เกี่ยวกับเรา</h2>
+      <p>
+        ร้านผลไม้ตามฤดูกาล คัดสรรผลไม้สดใหม่จากสวน
+        เน้นคุณภาพและความสดอร่อย
+        เพื่อส่งมอบผลไม้ดี ๆ ให้ถึงมือคุณ
+      </p>
+    </section>
+
+  </main>
+
+  <!-- ส่วนท้ายเว็บไซต์ -->
+  <footer id="contact">
+    <div>
+      <h2>🍈 ผลไม้ตามฤดูกาล</h2>
+      <p>สดจากสวน ส่งถึงบ้าน ♥</p>
+    </div>
+
+    <div>
+      <h3>ติดต่อเรา</h3>
+      <p>โทรศัพท์: 08X-XXX-XXXX</p>
+      <p>LINE: @fruitseason</p>
+    </div>
+
+    <div>
+      <h3>เวลาทำการ</h3>
+      <p>ทุกวัน 08.00–18.00 น.</p>
+      <p>บริการจัดส่งตามพื้นที่ให้บริการ</p>
+    </div>
+
+    <p class="copyright">© 2026 ผลไม้ตามฤดูกาล</p>
+  </footer>
+
+  <!-- ตะกร้าสินค้า -->
+  <div class="page-shade" id="shade"></div>
+
+  <aside class="cart-panel" id="cart">
+    <div class="cart-header">
+      <h2>🛒 ตะกร้าสินค้า</h2>
+      <button id="closeCart">✕</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <p class="empty-cart">ยังไม่มีสินค้าในตะกร้า</p>
+    </div>
+
+    <div class="cart-footer">
+      <p>ยอดรวม <strong id="total">0 บาท</strong></p>
+      <button class="checkout-button" id="checkout">
+        ยืนยันคำสั่งซื้อ
+      </button>
+    </div>
+  </aside>
+
+  
+<script src="script.js"></script>
+
+<script>
+async function checkLoginStatus() {
+    const loginButton = document.getElementById('loginButton');
+    const registerButton = document.getElementById('registerButton');
+
+    if (!loginButton || !registerButton) return;
+
+    try {
+        const response = await fetch('/api/me');
+
+        if (response.ok) {
+            loginButton.style.display = 'none';
+            registerButton.style.display = 'none';
+        } else {
+            loginButton.style.display = '';
+            registerButton.style.display = '';
+        }
+    } catch (error) {
+        console.error('ตรวจสอบสถานะสมาชิกไม่สำเร็จ:', error);
+    }
+}
+
+checkLoginStatus();
+</script>
+
+</body>
+</html>

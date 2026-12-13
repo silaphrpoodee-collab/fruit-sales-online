@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบ | ร้านเจ๊กล้วย</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f8ed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .fruit-icon {
+            font-size: 55px;
+        }
+
+        h1 {
+            color: #27652e;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 28px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            color: #315d35;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce7d7;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #398b43;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: #398b43;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: #27652e;
+        }
+
+        .register-link {
+            margin-top: 22px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: #398b43;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #message {
+            color: #d33;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <div class="fruit-icon">🍈</div>
+
+        <h1>ร้านเจ๊กล้วย</h1>
+
+        <p class="subtitle">
+            เว็บไซต์จำหน่ายผลไม้ตามฤดูกาล
+            <br>
+            กรุณาเข้าสู่ระบบเพื่อเลือกซื้อสินค้า
+        </p>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label>เบอร์โทรศัพท์</label>
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="กรอกเบอร์โทรศัพท์"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>รหัสผ่าน</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="กรอกรหัสผ่าน"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="login-btn">
+                เข้าสู่ระบบ
+            </button>
+
+            <p id="message"></p>
+
+        </form>
+
+        <div class="register-link">
+            ยังไม่มีบัญชี?
+            <a href="register.html">สมัครสมาชิก</a>
+        </div>
+
+    </div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    alert('JavaScript ทำงานแล้ว');
+
+    const phone = document.getElementById('phone').value;
+    const password = document.getElementById('password').value;
+
+    try {
+        const response = await fetch('/api/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ phone, password })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            alert('เข้าสู่ระบบสำเร็จ');
+            window.location.href = '/index.html';
+        } else {
+            alert(result.message);
+        }
+
+    } catch (error) {
+        alert('ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้');
+        console.error(error);
+    }
+});
+</script>
+
+</body>
+</html>
